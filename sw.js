@@ -1,3 +1,0 @@
-self.addEventListener('install',e=>{e.waitUntil(caches.open('para30-v8').then(c=>c.addAll(['./','./index.html','./manifest.json'])));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.map(k=>{if(k!=='para30-v8') return caches.delete(k)}))));self.clients.claim();});
-self.addEventListener('fetch',e=>{if(e.request.url.includes('index.html')||e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{let c=r.clone();caches.open('para30-v8').then(cache=>cache.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')))}else{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))}});
